@@ -477,13 +477,13 @@ void autosteerLoop()
 				else digitalWrite(DIR1_RL_ENABLE, 0); //IBT2
 			}
 
-			pwmDrive = 0; //turn off steering motor
-			if (isKeya) disableKeyaSteer(); // If we lost the connection to AOG, definitely disable steering
-			motorDrive(); //out to motors the pwm value
-			pulseCount = 0;
-			// Autosteer Led goes back to RED when autosteering is stopped
-			digitalWrite(AUTOSTEER_STANDBY_LED, 1);
-			digitalWrite(AUTOSTEER_ACTIVE_LED, 0);
+      keyaIntendToSteer = false;
+      pwmDrive = 0; //turn off steering motor
+      motorDrive(); //out to motors the pwm value
+      pulseCount = 0;
+      // Autosteer Led goes back to RED when autosteering is stopped
+      digitalWrite (AUTOSTEER_STANDBY_LED, 1);
+      digitalWrite (AUTOSTEER_ACTIVE_LED, 0);
 		}
 	} //end of timed loop
 

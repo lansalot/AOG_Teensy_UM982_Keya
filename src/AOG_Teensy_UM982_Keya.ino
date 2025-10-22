@@ -15,7 +15,7 @@
 
 /************************* User Settings *************************/
 bool udpPassthrough = false;  // False = GPS neeeds to send GGA, VTG & HPR messages. True = GPS needs to send KSXT messages only.
-bool makeOGI = false;         //Set to true to make PAOGI messages. Else PNADA message will be made.
+bool makeOGI = true;         //Set to true to make PAOGI messages. Else PNADA message will be made.
 bool baseLineCheck = false;   //Set to true to use IMU fusion with UM982
 
 // Kalman Filtering
@@ -124,8 +124,16 @@ byte velocityPWM_Pin = 36;      // Velocity (MPH speed) PWM pin
 // CRX2/CTX2 on Teensy are CAN2 on board
 // CRX3/CTX3 on Teensy are CAN1 on board
 // Seems to work for CAN2, not sure why it didn't for CAN1
+FlexCAN_T4<CAN2, RX_SIZE_256, TX_SIZE_256> Joystick_Bus;
 FlexCAN_T4<CAN3, RX_SIZE_256, TX_SIZE_256> Keya_Bus;
 int8_t KeyaCurrentSensorReading = 0;
+elapsedMillis lastKeyaHeatbeat;
+bool keyaDetected = false;
+bool keyaIntendToSteer = false;
+int16_t keyaSteeringPosition = 0;
+int16_t keyaCurrentSetSpeed = 0;
+int16_t keyaCurrentActualSpeed = 0;
+
 
 //Used to set CPU speed
 extern "C" uint32_t set_arm_clock(uint32_t frequency); // required prototype
